@@ -4,21 +4,60 @@ Halaman **Transactions**, **Accounts**, dan **Setting** dari design Figma BankDa
 
 > link demo live : https://dashboard-vue-psi.vercel.app/
 
-## Cara menjalankan
+## Teknologi yang digunakan (stack)
+
+| Teknologi | Kegunaan |
+|---|---|
+| **Vue 3** (`<script setup>`) | Membuat tampilan & logika halaman: data reaktif (`ref`), `computed`, `watch`, `props`, `emit`, `v-for`, `v-if`/`v-show`, `v-model`, dll. |
+| **Vite 8** | Server development yang cepat (hot reload) dan bundler untuk build produksi |
+| **Bootstrap 5** | Grid, utilitas layout, dan komponen dasar (tombol, form, dropdown, dll.) |
+| **Bootstrap Icons** | Ikon di sidebar, header, kartu, dan tombol |
+| **CSS custom** (`src/style.css`) | Warna, ukuran, font, animasi, dan tampilan responsive sesuai design Figma |
+| **Vercel** | Hosting gratis + auto-deploy setiap ada push ke GitHub |
+
+Semua kode Vue ada di folder `src/` dan ditulis sesederhana mungkin tanpa komentar berlebihan supaya mudah dipelajari pemula.
+
+## Cara menjalankan project secara lokal
+
+**Yang dibutuhkan:**
+- [Node.js](https://nodejs.org) versi **22.12+** (disarankan **24.x**; di Vercel memakai Node `24.x`)
+- **npm** (sudah ikut terpasang bersama Node.js)
+- Git (untuk clone repository)
+
+**Langkah-langkah:**
 
 ```bash
+# 1. Clone repository (kalau belum punya foldernya)
+git clone https://github.com/zeovarince/dashboard-vue.git
+cd dashboard-vue
+
+# 2. Install semua dependency
 npm install
+
+# 3. Jalankan server development
 npm run dev
 ```
 
-Buka link yang muncul di terminal (biasanya `http://localhost:5173`).
+4. Buka link yang muncul di terminal, biasanya **http://localhost:5173**.
+5. Setiap perubahan di folder `src/` langsung terlihat di browser (hot reload). Tekan `Ctrl + C` di terminal untuk menghentikan server.
 
-Build untuk produksi:
+**Mencoba hasil build produksi di lokal (opsional):**
 
 ```bash
 npm run build
 npm run preview
 ```
+
+`npm run build` membuat folder `dist/`, lalu `npm run preview` menjalankan hasilnya di lokal (biasanya **http://localhost:4173**).
+
+**Daftar perintah npm:**
+
+| Perintah | Fungsi |
+|---|---|
+| `npm run dev` | Jalankan server development (hot reload) |
+| `npm run build` | Build versi produksi ke folder `dist/` |
+| `npm run preview` | Jalankan hasil build `dist/` di lokal |
+| `npx vercel --prod` | Deploy manual ke Vercel (opsional) |
 
 ## Deploy ke Vercel (auto redeploy)
 
