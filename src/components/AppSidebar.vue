@@ -1,5 +1,6 @@
 <script setup>
 import logoImg from '../assets/logo.png'
+import SidebarIcon from './SidebarIcon.vue'
 
 defineProps({
   open: { type: Boolean, default: false },
@@ -9,15 +10,15 @@ defineProps({
 const emit = defineEmits(['close', 'toast', 'pilih-halaman'])
 
 const menus = [
-  { label: 'Dashboard', icon: 'bi-house-door' },
-  { label: 'Transactions', icon: 'bi-arrow-left-right', key: 'transactions' },
-  { label: 'Accounts', icon: 'bi-person', key: 'accounts' },
-  { label: 'Investments', icon: 'bi-bar-chart' },
-  { label: 'Credit Cards', icon: 'bi-credit-card-2-front' },
-  { label: 'Loans', icon: 'bi-cash-coin' },
-  { label: 'Services', icon: 'bi-tools' },
-  { label: 'My Privileges', icon: 'bi-patch-check' },
-  { label: 'Setting', icon: 'bi-gear', key: 'setting' },
+  { label: 'Dashboard', ikon: 'dashboard' },
+  { label: 'Transactions', ikon: 'transactions', key: 'transactions' },
+  { label: 'Accounts', ikon: 'accounts', key: 'accounts' },
+  { label: 'Investments', ikon: 'investments' },
+  { label: 'Credit Cards', ikon: 'credit-cards' },
+  { label: 'Loans', ikon: 'loans' },
+  { label: 'Services', ikon: 'services' },
+  { label: 'My Privileges', ikon: 'privileges' },
+  { label: 'Setting', ikon: 'setting', key: 'setting' },
 ]
 
 function pilihMenu(menu) {
@@ -54,7 +55,7 @@ function pilihMenu(menu) {
         @click.prevent="pilihMenu(menu)"
       >
 
-        <i class="bi" :class="menu.icon" aria-hidden="true"></i>
+        <SidebarIcon :nama="menu.ikon" />
         <span>{{ menu.label }}</span>
       </a>
     </nav>

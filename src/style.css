@@ -118,10 +118,10 @@ button {
   transition: color 0.2s ease, background-color 0.2s ease;
 }
 
-.side-link i {
-  width: 20px;
-  font-size: 18px;
-  text-align: center;
+.side-link .side-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
   transition: transform 0.2s ease;
 }
 
@@ -130,7 +130,7 @@ button {
   background: #f6f8ff;
 }
 
-.side-link:hover i {
+.side-link:hover .side-icon {
   transform: translateX(2px);
 }
 

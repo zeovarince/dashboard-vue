@@ -11,7 +11,7 @@ Halaman **Transactions**, **Accounts**, dan **Setting** dari design Figma BankDa
 | **Vue 3** (`<script setup>`) | Membuat tampilan & logika halaman: data reaktif (`ref`), `computed`, `watch`, `props`, `emit`, `v-for`, `v-if`/`v-show`, `v-model`, dll. |
 | **Vite 8** | Server development yang cepat (hot reload) dan bundler untuk build produksi |
 | **Bootstrap 5** | Grid, utilitas layout, dan komponen dasar (tombol, form, dropdown, dll.) |
-| **Bootstrap Icons** | Ikon di sidebar, header, kartu, dan tombol |
+| **Bootstrap Icons** | Ikon di header, kartu, dan tombol (ikon sidebar memakai SVG custom sesuai design Figma) |
 | **CSS custom** (`src/style.css`) | Warna, ukuran, font, animasi, dan tampilan responsive sesuai design Figma |
 | **Vercel** | Hosting gratis + auto-deploy setiap ada push ke GitHub |
 
@@ -85,6 +85,9 @@ Catatan: folder `.vercel` (berisi link proyek lokal) sudah masuk `.gitignore`, j
 ## Struktur folder
 
 ```text
+public/
+└─ favicon.png                  # favicon browser (logo BankDash)
+
 src/
 ├─ App.vue                      # susun layout + pindah halaman (Transactions / Accounts / Setting)
 ├─ main.js                      # entry point, import bootstrap & style
@@ -101,6 +104,7 @@ src/
 │  └─ SettingPage.vue           # isi halaman Setting (kartu + 3 tab)
 └─ components/
    ├─ AppSidebar.vue            # sidebar menu + drawer mobile (pindah halaman)
+   ├─ SidebarIcon.vue           # ikon SVG custom menu sidebar (sesuai design Figma)
    ├─ AppHeader.vue             # judul, search, tombol ikon, avatar dropdown
    ├─ MyCards.vue               # kartu biru & putih (Transactions)
    ├─ ExpenseChart.vue          # grafik batang My Expense (Transactions)
@@ -118,7 +122,7 @@ src/
 
 ## Yang sudah jalan
 
-- **Navigasi sidebar**: klik **Transactions**, **Accounts**, atau **Setting** untuk pindah halaman (judul header ikut berubah). Menu lain (Dashboard, Investments, dll) masih menampilkan toast "belum tersedia".
+- **Navigasi sidebar**: klik **Transactions**, **Accounts**, atau **Setting** untuk pindah halaman (judul header ikut berubah). Menu lain (Dashboard, Investments, dll) masih menampilkan toast "belum tersedia". Ikon menu sidebar memakai SVG custom yang mengikuti design Figma (warna biru `#1814F3` saat aktif, abu-abu `#B1B1B1` saat tidak aktif).
 - **Halaman Transactions**:
   - 2 kartu bank, grafik My Expense, Recent Transactions
   - Tab **All Transactions / Income / Expense**, pagination (4 halaman) + smooth scroll
@@ -178,12 +182,3 @@ src/
 | Abu-abu menu sidebar | `#B1B1B1` |
 | Border | `#E6EFF5` |
 | Latar halaman | `#F5F7FA` |
-
-## Catatan
-
-- Halaman lain (Dashboard, Investments, Credit Cards, dll) belum dibuat, baru terhubung lewat toast.
-- Halaman Accounts & Setting dibuat tanpa aset gambar tambahan: ikon memakai Bootstrap Icons, sedangkan logo, foto profil, dan chip card memakai aset asli yang sama.
-- Foto profil yang di-upload di Setting disimpan di memori (`App.vue`) sebagai blob URL, jadi hanya bertahan selama halaman belum di-refresh.
-- Teks notifikasi mengikuti tulisan di design Figma ("I send or receive digita currency", "There are recommendation for my account").
-- Brand **BankDash.** dan ikon menu sidebar (Bootstrap Icons) tetap dipakai seperti halaman sebelumnya, mengikuti keputusan desain awal.
-- Kode dibuat sesederhana mungkin tanpa komentar berlebihan supaya mudah dibaca pemula Vue; penjelasan tiap file dan fitur ada di README ini.
