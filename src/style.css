@@ -1349,6 +1349,12 @@ button {
   font-size: 22px;
 }
 
+.acc-icon {
+  display: block;
+  width: 1.14em;
+  height: 1.14em;
+}
+
 .last-trx-section,
 .account-card-section,
 .overview-section,

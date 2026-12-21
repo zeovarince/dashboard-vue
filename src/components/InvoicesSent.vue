@@ -1,15 +1,23 @@
 <script setup>
 import { computed } from 'vue'
+import AccountIcon from './AccountIcon.vue'
 
 const props = defineProps({
   search: { type: String, default: '' },
 })
 
 const invoices = [
-  { id: 1, nama: 'Apple Store', waktu: '5h ago', jumlah: '$450', ikon: 'bi-apple', warna: 'teal' },
-  { id: 2, nama: 'Michael', waktu: '2 days ago', jumlah: '$160', ikon: 'bi-person', warna: 'yellow' },
-  { id: 3, nama: 'Playstation', waktu: '5 days ago', jumlah: '$1085', ikon: 'bi-controller', warna: 'blue' },
-  { id: 4, nama: 'William', waktu: '10 days ago', jumlah: '$90', ikon: 'bi-person', warna: 'pink' },
+  { id: 1, nama: 'Apple Store', waktu: '5h ago', jumlah: '$450', ikon: 'apple', warna: 'teal' },
+  { id: 2, nama: 'Michael', waktu: '2 days ago', jumlah: '$160', ikon: 'person', warna: 'yellow' },
+  {
+    id: 3,
+    nama: 'Playstation',
+    waktu: '5 days ago',
+    jumlah: '$1085',
+    ikon: 'playstation',
+    warna: 'blue',
+  },
+  { id: 4, nama: 'William', waktu: '10 days ago', jumlah: '$90', ikon: 'person', warna: 'pink' },
 ]
 
 const daftarTampil = computed(() => {
@@ -32,7 +40,7 @@ const daftarTampil = computed(() => {
             :class="`icon-badge--${item.warna}`"
             aria-hidden="true"
           >
-            <i class="bi" :class="item.ikon"></i>
+            <AccountIcon :nama="item.ikon" />
           </span>
 
           <div class="invoice-main">

@@ -11,7 +11,7 @@ Halaman **Transactions**, **Accounts**, dan **Setting** dari design Figma BankDa
 | **Vue 3** (`<script setup>`) | Membuat tampilan & logika halaman: data reaktif (`ref`), `computed`, `watch`, `props`, `emit`, `v-for`, `v-if`/`v-show`, `v-model`, dll. |
 | **Vite 8** | Server development yang cepat (hot reload) dan bundler untuk build produksi |
 | **Bootstrap 5** | Grid, utilitas layout, dan komponen dasar (tombol, form, dropdown, dll.) |
-| **Bootstrap Icons** | Ikon di header, kartu, dan tombol (ikon sidebar memakai SVG custom sesuai design Figma) |
+| **Bootstrap Icons** | Ikon di header, tombol, pagination, dan empty state (ikon sidebar & halaman Accounts memakai SVG custom sesuai design Figma) |
 | **CSS custom** (`src/style.css`) | Warna, ukuran, font, animasi, dan tampilan responsive sesuai design Figma |
 | **Vercel** | Hosting gratis + auto-deploy setiap ada push ke GitHub |
 
@@ -105,6 +105,7 @@ src/
 └─ components/
    ├─ AppSidebar.vue            # sidebar menu + drawer mobile (pindah halaman)
    ├─ SidebarIcon.vue           # ikon SVG custom menu sidebar (sesuai design Figma)
+   ├─ AccountIcon.vue           # ikon SVG custom halaman Accounts (ringkasan, transaksi, invoice)
    ├─ AppHeader.vue             # judul, search, tombol ikon, avatar dropdown
    ├─ MyCards.vue               # kartu biru & putih (Transactions)
    ├─ ExpenseChart.vue          # grafik batang My Expense (Transactions)
@@ -135,6 +136,7 @@ src/
   - **My Card** (kartu biru + See All)
   - **Debit & Credit Overview** (grafik batang 7 hari: biru Debit, amber/oranye Credit, tumbuh dari bawah)
   - **Invoices Sent** (4 invoice)
+  - Ikon kartu ringkasan, Last Transaction, dan Invoices Sent memakai SVG custom sesuai design Figma
   - Search di header menyaring Last Transaction & Invoices Sent
 - **Halaman Setting**:
   - Kartu putih dengan 3 tab: **Edit Profile**, **Preferences**, **Security** (tab aktif ditandai garis biru)

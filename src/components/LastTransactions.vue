@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from 'vue'
+import AccountIcon from './AccountIcon.vue'
 
 const props = defineProps({
   search: { type: String, default: '' },
@@ -14,7 +15,7 @@ const transaksi = [
     kartu: '1234 ****',
     status: 'Pending',
     jumlah: -150,
-    ikon: 'bi-arrow-repeat',
+    ikon: 'sync',
     warna: 'teal',
   },
   {
@@ -25,7 +26,7 @@ const transaksi = [
     kartu: '1234 ****',
     status: 'Completed',
     jumlah: -340,
-    ikon: 'bi-tools',
+    ikon: 'tools',
     warna: 'blue',
   },
   {
@@ -36,7 +37,7 @@ const transaksi = [
     kartu: '1234 ****',
     status: 'Completed',
     jumlah: 780,
-    ikon: 'bi-person',
+    ikon: 'person',
     warna: 'pink',
   },
 ]
@@ -67,7 +68,7 @@ function formatAmount(nilai) {
       <template v-if="daftarTampil.length">
         <div v-for="item in daftarTampil" :key="item.id" class="last-trx-row">
           <span class="icon-badge" :class="`icon-badge--${item.warna}`" aria-hidden="true">
-            <i class="bi" :class="item.ikon"></i>
+            <AccountIcon :nama="item.ikon" />
           </span>
 
           <div class="last-trx-main">
