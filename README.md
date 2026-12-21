@@ -121,44 +121,6 @@ src/
    └─ SecurityForm.vue          # switch 2FA + Change Password + Save (Setting)
 ```
 
-## Yang sudah jalan
-
-- **Navigasi sidebar**: klik **Transactions**, **Accounts**, atau **Setting** untuk pindah halaman (judul header ikut berubah). Menu lain (Dashboard, Investments, dll) masih menampilkan toast "belum tersedia". Ikon menu sidebar memakai SVG custom yang mengikuti design Figma (warna biru `#1814F3` saat aktif, abu-abu `#B1B1B1` saat tidak aktif).
-- **Halaman Transactions**:
-  - 2 kartu bank, grafik My Expense, Recent Transactions
-  - Tab **All Transactions / Income / Expense**, pagination (4 halaman) + smooth scroll
-  - Search di header menyaring transaksi berdasarkan nama, ID, atau tipe
-  - Tombol **Download** mengunduh file bukti transaksi `.txt`
-  - Tombol **+ Add Card** menampilkan toast info
-- **Halaman Accounts**:
-  - 4 kartu ringkasan: My Balance, Income, Expense, Total Saving
-  - **Last Transaction** (3 baris; di mobile kolom tipe/kartu/status disembunyikan)
-  - **My Card** (kartu biru + See All)
-  - **Debit & Credit Overview** (grafik batang 7 hari: biru Debit, amber/oranye Credit, tumbuh dari bawah)
-  - **Invoices Sent** (4 invoice)
-  - Ikon kartu ringkasan, Last Transaction, dan Invoices Sent memakai SVG custom sesuai design Figma
-  - Search di header menyaring Last Transaction & Invoices Sent
-- **Halaman Setting**:
-  - Kartu putih dengan 3 tab: **Edit Profile**, **Preferences**, **Security** (tab aktif ditandai garis biru)
-  - **Edit Profile**: foto profil bulat dengan tombol pensil, form 10 kolom (Your Name, User Name, Email, Password, Date of Birth, Present Address, Permanent Address, City, Postal Code, Country), dan tombol **Save**
-  - Form memakai `v-model`, jadi semua kolom bisa diubah langsung
-  - Klik tombol pensil untuk mengganti foto profil (file gambar, maks 2 MB): foto di form dan di header langsung ikut berubah
-  - Tombol **Save** mengecek nama & email lalu menampilkan toast "Profil berhasil disimpan"
-  - **Preferences**: dropdown Currency & Time Zone, bagian **Notification** dengan 3 switch (2 menyala, 1 mati), dan tombol **Save** dengan toast "Preferensi berhasil disimpan"
-  - **Security**: switch **Two-factor Authentication** (awal menyala), form **Current Password** & **New Password** (lebar setengah di desktop), dan tombol **Save**
-  - Tombol **Save** di Security: kalau password kosong → toast "Keamanan berhasil disimpan"; kalau diisi → dicek dulu (keduanya harus diisi, password baru minimal 8 karakter) lalu toast "Password berhasil diubah"
-  - Isian tiap tab tidak hilang saat pindah tab (memakai `v-show`)
-- **Responsif**:
-  - Mobile (<768px): sidebar jadi drawer (tombol hamburger), ringkasan 2x2, semua bagian ditumpuk, Last Transaction jadi 3 kolom, form Setting 1 kolom dengan foto di tengah dan tombol Save lebar penuh
-  - Tablet (768–991px): sidebar tetap tampil, ringkasan 2x2, semua bagian ditumpuk, kartu biru dibatasi lebarnya, form Setting tetap 2 kolom dengan foto di tengah atas
-  - Desktop kecil (992–1199px): ringkasan 4 kolom, konten dibuat lebih ringkas, foto Setting di kiri form, switch notifikasi & 2FA mengecil (44×24), input Security setengah lebar
-  - Desktop (≥1200px): ringkasan 4 kolom, grid 2 kolom (8/4), tinggi kartu grafik & invoice sama, Setting foto di kiri form 2 kolom, switch 56×31, input Security setengah lebar (maks. 510px)
-- **Interaksi & microinteraction**:
-  - Hover pada menu sidebar, tombol, kartu, baris tabel, tab, input, dan pagination
-  - Switch notifikasi bisa diklik (track berubah teal + knob bergeser halus) dan fokus keyboard terlihat
-  - Animasi fade-up saat halaman dimuat, fade halus saat ganti halaman, bar chart tumbuh dari bawah
-  - Menu avatar membuka dropdown profil
-
 ## Warna (mengikuti design Figma)
 
 | Kegunaan | Kode |
