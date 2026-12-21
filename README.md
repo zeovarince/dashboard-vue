@@ -2,6 +2,8 @@
 
 Halaman **Transactions**, **Accounts**, dan **Setting** dari design Figma BankDash., dibuat dengan **Vue 3 + Vite + Bootstrap 5**.
 
+> link demo live : https://dashboard-vue-psi.vercel.app/
+
 ## Cara menjalankan
 
 ```bash
