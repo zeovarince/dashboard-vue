@@ -18,6 +18,29 @@ npm run build
 npm run preview
 ```
 
+## Deploy ke Vercel (auto redeploy)
+
+Proyek Vercel **dashboard-vue** sudah terhubung ke repo GitHub `zeovarince/dashboard-vue` (branch `main`).
+
+- **Push ke branch `main`** → Vercel otomatis build ulang dan deploy ke production (URL utama).
+- **Push ke branch lain / Pull Request** → Vercel otomatis membuat Preview Deployment (URL terpisah untuk cek dulu).
+- Tidak perlu build manual; cukup `git add`, `git commit`, lalu `git push`.
+
+Pengaturan build (ada di `vercel.json`):
+
+| Pengaturan | Nilai |
+|---|---|
+| Framework | Vite |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+| Node.js | `24.x` (lihat `engines` di `package.json`) |
+
+Deploy manual dari terminal (opsional): `npx vercel --prod`
+
+Cek daftar deployment: `npx vercel ls`
+
+Catatan: folder `.vercel` (berisi link proyek lokal) sudah masuk `.gitignore`, jadi tidak ikut ter-commit.
+
 ## Struktur folder
 
 ```text
